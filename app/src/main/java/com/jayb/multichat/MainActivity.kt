@@ -12,6 +12,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.text.InputType
+import android.text.method.DigitsKeyListener
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.util.TypedValue
@@ -500,7 +501,8 @@ class MainActivity : Activity() {
     private fun createPinInput(hint: String): Pair<LinearLayout, EditText> {
         val input = EditText(this).apply {
             this.hint = hint
-            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            keyListener = DigitsKeyListener.getInstance("0123456789")
             transformationMethod = PasswordTransformationMethod.getInstance()
             isSingleLine = true
         }
